@@ -666,6 +666,8 @@ class TestScrollText2WithPressKey(RepeatedTester):
 
     ENV_NAME = "miniwob/scroll-text-2-v1"
     MAX_STEPS = 6
+    # Chrome animates PageUp/PageDown before the textarea reaches its final offset.
+    FRAGILE = True
 
     def _get_action(self, env, obs, info, step):
         if step == 0:
